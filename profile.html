@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+    <link rel="stylesheet" href="profile_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<body>
+    <!--navigation (Fixed + Flexbox)-->
+    <nav class="navbar">
+        <div class="brand">Your Brand</div>
+        <ul class="nav-links">
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+        </ul>
+        <a href="#contact" class="btn-contact">Contact Me</a>
+    </nav>
+
+    <!--Hero Section-->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="status-badge">
+                <span class="status-dot"></span>
+            </div>
+            <h1 class="hero-title">Hi, I am <span>Jin Xuan</span><br>Web Developer</h1>
+            <p class="hero-subtitle">
+                Description about yourself, your skills, and what you do. You can also include a brief introduction or
+                a tagline that represents your work.
+            </p>
+        </div>
+
+    <!--avatar container-->
+        <div class="avatar-wrapper">
+            <div class="avatar-box">S</div>
+            <div class="experience-tag">
+                7 Years Experience
+                <span>Web & App Development</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="section-header" id="about">About Me</h2>
+        <section class="about-card clearfix">
+            <div class="float-quote">
+               <blockquote>
+                    "The quote is when you recall something about the past. Move on"
+               </blockquote>
+            </div>
+            <p>This is what life feels like. You work, You sleep, You study with an endless cycle for your future</p>
+        </section>
+
+        <h2 class="section-header" id="projects">My Projects</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <span class="project-tag">Web Development</span>
+                <h3 class="project-title">Project Title</h3>
+                <p class="project-desc">Brief description of the project and its features. You can also include technologies used
+                    and the purpose of the project. Example: A responsive e-commerce website built with React and Node.js.
+                </p>
+                <ul class="tech-stack">
+                    <li>Vue 3</li>
+                    <li>Tailwind CSS</li>
+                    <li>Node.js</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Your Name. All rights reserved.</p>
+            <ul class="social-links">
+                <li><a href="#" target="_blank"><i class="fa-brands fa-github"></i></a></li>
+                <li><a href="#" target="_blank"><i class="fa-brands fa-square-instagram"></i></a></li>                
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>
