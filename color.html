@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .box{
+        padding:10px;
+        margin-bottom:8px;
+        font-weight:bold;
+    }
+
+    .color-name{
+        color:red;
+        background-color: yellow;
+    }
+
+    .color-hex{
+        color:white;
+        background-color: aquamarine;
+    }
+
+    .color-RGB{
+        color:rgb(255, 87, 34);
+        background-color: rgb(0,0,0);
+    }
+
+    .color-RGBA{
+        color:rgba(red, green, blue, alpha);
+        background-color:rgba(0,0,0,0.1);
+    }
+
+    .color-hsl{
+        color:hsl(217, 89%, 61%);
+        background-color:hsl(255, 89%, 61%);
+    }
+
+    .color-HSLA{
+        color:hsla(217, 89%, 61%, 0.5);
+        background-color:hsla(255, 89%, 61%, 0.5);
+    }
+
+    .bg-basic{
+        width:300px;
+        height:150px;
+        background-color: gray;
+        background-image:url('');
+        background-repeat:no-repeat;
+        background-position:center top;
+    }
+
+    .bg-cover{
+        width:300px;
+        height:150px;
+        background-color:gray;
+        background-image:url('');
+        background-repeat:no-repeat;
+        background-position:center top;
+        background-size:cover;
+    }
+    
+    .bg-contain{
+        width:300px;
+        height:150px;
+        background-color:gray;
+        background-image:url('');
+        background-repeat:no-repeat;
+        background-position:center;
+        background-size:contain;
+    }
+
+    .bg-shorthand{
+        width:300px;
+        height:150px;
+        background:black url('') no-repeat center top/cover;
+    }
+</style>
+<body>
+    <div class="box color-name">1. Color name</div>
+    <div class="box color-hex">2. Color Hex example:(aquamarine)</div>
+    <div class="box color-RGB">3. Color RGB example:rgb(red,green,blue)</div>
+    <div class="box color-RGBA">4. Color RGBA example:rgba(red,green,blue,alpha)</div>
+    <div class="box color-hsl">5. Color hsl example:(hsl(10,100%,10))</div>
+    <div class="box color-HSLA">6. Color HSLA example:(hsla(10,100%,10,0.5))</div>
+
+    <div class="bg-basic">1. Basic background color</div>
+    <div class="bg-cover">2. Cover background color</div>
+    <div class="bg-contain">3. Contain background color</div>
+    <div class="bg-shorthand">4. Shorthand background color</div>
+
+</body>
+</html>

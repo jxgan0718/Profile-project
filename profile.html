@@ -3,81 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
+    <title>My Profile</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- 可在此补充少量个性化微调 CSS -->
     <link rel="stylesheet" href="profile_style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<body>
-    <!--navigation (Fixed + Flexbox)-->
-    <nav class="navbar">
-        <div class="brand">Your Brand</div>
-        <ul class="nav-links">
-            <li><a href="#about">About Me</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#skills">Skills</a></li>
-        </ul>
-        <a href="#contact" class="btn-contact">Contact Me</a>
+</head>
+<body class="bg-light">
+
+    <!-- Navigation (Fixed + Collapsible Responsive Navbar) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Your Brand</a>
+            <!-- 移动端汉堡包菜单按钮 -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#about">About Me</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                </ul>
+                <a href="#contact" class="btn btn-primary rounded-pill px-4">Contact Me</a>
+            </div>
+        </div>
     </nav>
 
-    <!--Hero Section-->
-    <header class="hero">
-        <div class="hero-content">
-            <div class="status-badge">
-                <span class="status-dot"></span>
-            </div>
-            <h1 class="hero-title">Hi, I am <span>Jin Xuan</span><br>Web Developer</h1>
-            <p class="hero-subtitle">
-                Description about yourself, your skills, and what you do. You can also include a brief introduction or
-                a tagline that represents your work.
-            </p>
-        </div>
+    <!-- Hero Section (Responsive Grid: 移动端单列，电脑端双列) -->
+    <header class="hero bg-white py-5 mt-5 border-bottom">
+        <div class="container py-lg-5">
+            <div class="row align-items-center g-5">
+                <!-- 左侧文字区域 -->
+                <div class="col-12 col-lg-7">
+                    <div class="d-inline-flex align-items-center gap-2 bg-success-subtle text-success px-3 py-1 rounded-pill mb-3">
+                        <span class="spinner-grow spinner-grow-sm" role="status"></span>
+                        <small class="fw-semibold">Online</small>
+                    </div>
+                    <h1 class="display-4 fw-bold mb-3">
+                        Hi, I am <span class="text-primary">Your Name</span><br>
+                        Web Developer
+                    </h1>
+                    <p class="lead text-secondary mb-4">
+                        Description about yourself, your skills, and what you do. 
+                        You can also include a brief introduction or a tagline that represents your work.
+                    </p>
+                </div>
 
-    <!--avatar container-->
-        <div class="avatar-wrapper">
-            <div class="avatar-box">S</div>
-            <div class="experience-tag">
-                7 Years Experience
-                <span>Web & App Development</span>
+                <!--Avatar-->
+                <div class="col-12 col-lg-5 text-center">
+                    <div class="position-relative d-inline-block">
+                        <div class="avatar-box bg-secondary-subtle rounded-4 shadow-sm mx-auto" style="width: 280px; height: 280px;">
+                            <!--<img src="..." class="img-fluid rounded-4"> -->
+                        </div>
+                        <div class="bg-white shadow p-3 rounded-3 position-lg-absolute bottom-0 start-0 text-start mt-3 mt-lg-0 border">
+                            <h6 class="fw-bold mb-0 text-primary">7 Years Experience</h6>
+                            <small class="text-muted">Web & App Development</small>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </header>
 
-    <main class="container">
-        <h2 class="section-header" id="about">About Me</h2>
-        <section class="about-card clearfix">
-            <div class="float-quote">
-               <blockquote>
-                    "The quote is when you recall something about the past. Move on"
-               </blockquote>
+    <!-- Main Content Container -->
+    <main class="container my-5 pt-3">
+        
+        <!-- About Me Section -->
+        <section class="mb-5">
+            <h2 class="h3 fw-bold mb-4 border-start border-4 border-primary ps-3" id="about">About Me</h2>
+            <div class="card border-0 shadow-sm p-4">
+                <div class="row g-4 align-items-center">
+                    <div class="col-12 col-md-4">
+                        <blockquote class="blockquote border-start border-3 ps-3 text-muted fst-italic mb-0">
+                            "Your favorite quote or a personal motto goes here."
+                        </blockquote>
+                    </div>
+                    <div class="col-12 col-md-8">
+                        <p class="card-text mb-0">
+                            Talk about yourself, your background, and your journey in web development. 
+                            Your highlights achievements and experience in creating modern web solutions.
+                        </p>
+                    </div>
+                </div>
             </div>
-            <p>This is what life feels like. You work, You sleep, You study with an endless cycle for your future</p>
         </section>
 
-        <h2 class="section-header" id="projects">My Projects</h2>
-        <div class="project-grid">
-            <div class="project-card">
-                <span class="project-tag">Web Development</span>
-                <h3 class="project-title">Project Title</h3>
-                <p class="project-desc">Brief description of the project and its features. You can also include technologies used
-                    and the purpose of the project. Example: A responsive e-commerce website built with React and Node.js.
-                </p>
-                <ul class="tech-stack">
-                    <li>Vue 3</li>
-                    <li>Tailwind CSS</li>
-                    <li>Node.js</li>
-                </ul>
+        <!-- Projects Section Responsive Grid-->
+        <section class="mb-5">
+            <h2 class="h3 fw-bold mb-4 border-start border-4 border-primary ps-3" id="projects">My Projects</h2>
+            <div class="row g-4">
+                
+                <!-- Project Card 1 -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-primary-subtle text-primary mb-2 align-self-start">Web Development</span>
+                            <h3 class="h5 card-title fw-bold">Project Title</h3>
+                            <p class="card-text text-secondary flex-grow-1">
+                                Brief description of the project and its features. Example: A responsive e-commerce website built with React and Node.js.
+                            </p>
+                            <div class="d-flex flex-wrap gap-2 pt-3 border-top">
+                                <span class="badge bg-light text-dark border">Vue 3</span>
+                                <span class="badge bg-light text-dark border">Tailwind CSS</span>
+                                <span class="badge bg-light text-dark border">Node.js</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        ... 
+                    </div>
+                </div> 
+                -->
+
             </div>
-        </div>
+        </section>
     </main>
 
-    <footer class="footer">
-        <div class="footer-content">
-            <p>&copy; 2026 Your Name. All rights reserved.</p>
-            <ul class="social-links">
-                <li><a href="#" target="_blank"><i class="fa-brands fa-github"></i></a></li>
-                <li><a href="#" target="_blank"><i class="fa-brands fa-square-instagram"></i></a></li>                
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-auto">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+            <p class="mb-0 text-secondary">&copy; 2026 Your Name. All rights reserved.</p>
+            <ul class="list-inline mb-0">
+                <li class="list-inline-item"><a href="https://github.com/ShaoXi1125" target="_blank" class="text-white fs-5"><i class="fa-brands fa-github"></i></a></li>
+                <li class="list-inline-item ms-3"><a href="#" target="_blank" class="text-white fs-5"><i class="fa-brands fa-facebook"></i></a></li>
+                <li class="list-inline-item ms-3"><a href="#" target="_blank" class="text-white fs-5"><i class="fa-brands fa-twitter"></i></a></li>
             </ul>
         </div>
     </footer>
+
+    <!-- Bootstrap 5.3 JS Bundle-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

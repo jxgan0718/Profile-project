@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+
+    function add(a,b){
+        return a + b;
+    }
+
+    console.log(add(5,10));
+
+    const num1=10;
+    const num2= 5;
+
+    const result= add(num1,num2);
+    console.log(result);
+
+    sayHello();
+
+    function sayHello(){
+        console.log("Hello World");
+    }
+
+    function greet(name){
+        console.log(`Hello ${name}`);
+    }
+
+    greet("John");
+
+    //function Expression
+
+    const multiply=function(a,b){
+        return a * b;
+    };
+    console.log(multiply(5,10));
+
+    const SayHi=function(){
+        console.log("Hi");
+    }
+    SayHi();
+
+    //Arrow function
+    const addArrow = (a,b) =>{
+        return a + b;
+    }
+
+    const addArrow2 = (a,b) => a + b;
+    const double = n => n * 2;
+    const makeUser =(name,age) =>({name:name, age:age});
+
+    function Welcome(name="Guest"){
+        console.log(`Welcome, ${name}`)
+    }
+
+    console.log(Welcome());
+    console.log(Welcome("John"));
+
+    //Default Parameters
+    function createServerConfig(port = 8080, timeout =3000){
+        return{
+            port:port,
+            timeout: timeout,
+            status:"active"
+        };
+    }
+    
+    console.log(createServerConfig());
+    console.log(createServerConfig(3000));
+    console.log(createServerConfig(3000, 5000));
+
+    //Rest Parameters
+    function calculateTotalDiscount(discountRate, ...prices){
+        let total =0;
+        //prices =[100,200,300]
+        for(const price of prices){
+            total += price;
+        }
+        return total * (1-discountRate);
+    }
+
+    const finalPayable = calculateTotalDiscount(0.1, 100, 200, 300);
+    console.log(finalPayable);
+
+    //Global Scope
+    //Function Scope
+    //Block Scope
+
+    const globalVar= "I am a global variable";
+
+    function outerFunction(){
+        const outerVar = "I am an outer variable";
+        console.log(globalVar);//Accessible
+        console.log(outerVar); //Accessible
+        console.log(blockVar);
+        if(true){
+            const blockVar = "I am an block variable";
+            console.log(globalVar);//Accessible
+            console.log(outerVar); //Accessible
+            console.log(blockVar);//Accessible
+        }
+    }
+
+    console.log(globalVar);//Accessible
+    console.log(outerVar);
+
+    outerFunction();
+
+    let count = 0;
+
+</script>
+</html>

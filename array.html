@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root{
+            --bg-color:#ffffff;
+            --text-color:#1f2937;
+            --continer-bg-color:#f0f0f0;
+            --btn-bg:#3b82f6;
+            --btn-text:#ffffff;
+        }
+
+        html.dark-mode{
+            --bg-color:#1f2937;
+            --text-color:#ffffff;
+            --continer-bg-color:#374151;
+            --btn-bg:#1f2937;
+            --btn-text:#ffffff;
+        }
+
+        body{
+            background-color:var(--bg-color);
+            color:var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }        
+    </style>
+</head>
+<body>
+     <div id="container">
+        <button id ="changeTheme">Dark Mode</button>
+        <h1 id="heading"></h1>
+        <p id="totalPrice"></p>
+
+        <h1 id="title">Learn DOM in JS</h1>
+        <p class="desc">DOM is the Document Object Model.</p>
+        <p class="desc">It represents the model</p>
+        <button class="btn">Button 1</button>
+        <button class="btn">Button 2</button>
+
+        <p>Paragraph 1</p>
+        <p id="paragraph2">Paragraph 2</p>
+
+        <ul id="unorderList"></ul>
+    </div>
+
+    <div class="app">
+        <!--Product List-->
+        <div class="section">
+           <h2>Product List</h2>
+           <div id="productList"></div>
+        </div>
+
+        <hr>
+        <!--shopping Cart-->
+        <ul id="cartList"></ul>
+
+        <div class="cart-footer">
+            <p>Total Price: RM <span id="totalPrice">0.00</span></p>
+        </div>
+    </div>
+</body>
+</html>
+<script>
+    const title = document.querySelector("#title");
+    const desc = document.getElementsByClassName("desc");
+    const desc2 = document.querySelector(".desc");
+    const btns = document.getElementsByClassName('btn');
+    
+    console.log(btns[0]);
+
+    desc[0].innerHTML = "This is the first paragraph.";
+
+    const paragraph2 = document.getElementById("paragraph2");
+    paragraph2.textContent = "This is the <b> second paragraph.</b>";
+
+    const container = document.getElementById('container');
+
+    container.style.backgroundColor = "#f0f0f0";
+
+    const changeThemeBtn = document.getElementById("changeTheme");
+    const htmlElement = document.documentElement; //
+
+    changeThemeBtn.addEventListener('click',()=>{
+        const isDarkMode = htmlElement.classList.toggle('dark-mode');
+
+        if(isDarkMode){
+            changeThemeBtn.textContent = "Light Mode";
+        }else{
+            changeThemeBtn.textContent = "Dark Mode";
+        }
+    });
+
+
+    const newItem = document.createElement("li");
+    newItem.textContent = "New Item";
+
+    const unoderlist = document.getElementById("unorderList");
+    unorderList.appendChild(newItem);
+
+    //Object Literal
+    const product = {
+        id: "P1001",
+        name:"Laptop",
+        price: 299.99,
+    };
+
+    const person = {
+        name:"John Doe",
+        sayHi: function(){
+            console.log("Hello");
+        },
+        greet(target){
+            console.log(`Hello, ${target}`);
+        }
+    }
+
+    person.age = 30;
+
+    console.log(person.age);
+    person.sayHi();
+    person.greet("Alice");
+
+    console.log(product.name);
+    console.log(product.price);
+
+    //
+    const calculator = {
+        a: 10,
+        b: 5,
+        add(){
+            return this.a + this.b;
+        }
+    }
+
+    console.log(calculator.add());
+    
+    //Array
+    const fruit=['Apple', 'Banana', 'Orange'];
+    console.log(fruit[0]); //Output: Apple
+
+    console.log(fruit.length);
+
+    console.log(fruit);
+
+    fruit.push('Kiwi');
+    console.log(fruit);
+
+    fruit.pop();
+    console.log(fruit);
+
+    fruit.unshift("Grape");
+    console.log(fruit);
+
+    fruit.shift();
+    console.log(fruit);
+
+    //fruit.splice(1,2);
+    //console.log(fruit);
+
+    fruits = fruit.filter(item => item !== "Banana");
+    console.log(fruits);
+
+    const products = [
+        {id:"F1001", name:"Apple", price:1.00},
+        {id:"F1002", name:"Banana", price:3.50},
+        {id:"F1003", name:"Orange", price:2.00},
+        {id:"F1004", name:"Milk", price:5.50},
+    ];
+
+    const shoppingCart = {
+        cart:[],
+
+    addToCart(product){
+            const existingProduct = this.cart.find(item => item.id === product.id);
+            if(existingProduct){
+                existingProduct.quantity +=1;
+            }else{
+                this.cart.push({
+                    ...product,
+                    quantity:1,
+                })
+        }
+    
+    },
+
+    deleteItem(id){
+        this.cart = this.cart.filter(item => item.id !== id);
+    },
+
+    getTotalPrice(){
+        return this.cart
+            .reduce((sum, item)=> sum + (item.price * item.quantity),0);
+    },
+}; 
+
+const productList = document.getElementById("productList");
+const cartList = document.getElementById("cartList");
+const totalPriceElement = document.getElementById("totalPrice");
+
+function renderProductList(){
+    productList.innerHTML = "";
+
+    products.forEach(product=>{
+        const div = document.createElement("div");
+        div.className = "product-item";
+        div.innerHTML = `
+            <h4>${product.name}</h4>            
+            <p>Price: RM${product.price.toFixed(2)}</p>
+            <button class="add-to-cart" data-id="${product.id}">Add to Cart</button>
+        `;
+
+        div.querySelector(".add-to-cart").addEventListener("click",()=>{
+            shoppingCart.addToCart(product);
+            renderCart();
+        });
+
+        productList.appendChild(div);
+    });
+}
+
+function renderCart(){
+
+    if(shoppingCart.cart.length === 0){
+        cartList.innerHTML = "<li>Your Cart is empty.....</li>";
+        totalPriceElement.textContent = shoppingCart.getTotalPrice().toFixed(2);
+        return;
+    }
+
+shoppingCart.cart.forEach(item =>{
+        const li = document.createElement("li");
+
+        li.innerHTML =`
+           <label>${item.name}</label>
+           <span>RM ${item.price.toFixed(2)} x ${item.quantity}</span>
+           <button class="delete-item" data-id="${item.id}">Delete</button>
+        `;
+
+        li.querySelector(".delete-item").addEventListener("click",()=>{
+            shoppingCart.deleteItem(item.id);
+            renderCart();
+        });
+        cartList.appendChild(li);
+    });
+    totalPriceElement.textContent = shoppingCart.getTotalPrice().toFixed(2);
+}
+
+renderProductList();
+renderCart();
+</script>

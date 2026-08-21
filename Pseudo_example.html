@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family:Arial, sans-serif;
+            background-color: white;
+            padding:40px;
+        }
+
+        .product-card{
+            width:300px;
+            background-color: white;
+            border-radius:8px;
+            padding:20px;
+            box-shadow:0 2px 8px rgba(0, 0, 0, 0.1);
+            position:relative;
+        }
+
+        .product-card::before{
+            content:"Best Selling";
+            position:absolute;
+            top:10px;
+            right:10px;
+            background-color: red;
+            color: white;
+            font-size:12px;
+            font-weight:bold;
+            padding:2px 8px;
+            border-radius:4px;
+        }
+
+        .description::first-letter{
+            font-size:180%;
+            color:red;
+            font-weight:bold;
+        }
+
+        .description::first-line{
+            font-weight:bold;
+            color:black;
+        }
+
+        .description::selection{
+            background-color: red;
+            color:white;
+        }
+
+        .buy-btn{
+            width:100%;
+            padding:10px;
+            background-color: blue;
+            color: white;
+            border:none;
+            border-radius:4px;
+            cursor:pointer;
+            transition:all 0.2s;
+        }
+
+        .buy-btn:hover{
+            background-color: aqua;
+            transform:scale(-2px);
+        }
+
+        .coupon-input {
+      width: 100%;
+      padding: 8px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    /* Input focus: Highlighted border */
+    .coupon-input:focus {
+      outline: none;
+      border-color: #1677ff;
+      box-shadow: 0 0 4px rgba(22, 119, 255, 0.4);
+    }
+
+    /* 5. Structural Pseudo-classes :first-child, :last-child, :nth-child(n) — Real-world use: Layout control for comment lists */
+    .comment-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 15px;
+    }
+    .comment-list li {
+      padding: 6px 0;
+      font-size: 13px;
+    }
+    /* Zebra striping background for even rows */
+    .comment-list li:nth-child(even) {
+      background-color: #fafafa;
+    }
+    /* Highlight the first comment in red */
+    .comment-list li:first-child {
+      color: #ff4d4f;
+    }
+    /* Remove bottom border from the last comment */
+    .comment-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* 6. Pseudo-element ::after — Real-world use: Automatically append a timestamp marker */
+    .comment-list li::after {
+      content: " (Just now)";
+      color: #999;
+      font-size: 11px;
+    }
+    </style>
+</head>
+<body>
+    <div class="product-card">
+        <h3>Wireless ANC Headphones</h3>
+
+        <p class="description">
+            Experience premium active noise cancellation with crystal-clear sound quality. Enjoy up to 30 hours of battery life
+            and a comfortable fit for all-day listening.
+        </p>
+
+        <input type="text" class="coupon-input" placeholder="Enter coupon code">
+        <button class="buy-btn">Buy Now</button>
+
+        <ul class="comment-list">
+            <li>User A: The sound quality is amazing!</li>
+            <li>User B: Impressive noise cancellation.</li>
+            <li>User C: Comfortable for long listening sessions.</li>
+            <li>User D: Fast shipping and great customer service.</li>
+        </ul>
+    </div>
+</body>
+</html>

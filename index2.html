@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" method="post">
+        <input type="text" name="username" id="username">
+        <input type="submit" value="Submit" id="submit">
+    </form>
+</body>
+<script>
+    const username = document.getElementById(`username`);
+    const submit = document.getElementById(`submit`);
+
+    submit.addEventListener(`click`, (e)=>{
+        e.preventDefault();
+        if (username.value === ``){
+            alert(`Please enter a username`);
+        }else{
+            alert(`Hello, ${username.value}`);
+        }
+    });
+</script>
+</html>

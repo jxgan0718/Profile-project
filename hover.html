@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .hover-btn:hover{
+            background-color: blue;
+            color:white;
+        }
+
+        .hover-btn.active{
+            background-color: blue;
+            transform:scale(0.98);
+            color: white;
+        }
+
+        input:focus{
+            border:2px solid orange;
+            outline:none;
+        }
+
+        ul li:first-child{
+            color:red;
+            font-weight:bold;
+        }
+
+        ul li:nth-child(even){
+            background-color: gray;
+        }
+
+        ul li:last-child{
+            color: yellow;
+        }
+
+        a::before{
+            content:"Visit: ";
+            opacity:0.7;
+        }
+
+        label.required::after{
+            content:"*";
+            color:red;
+        }
+
+        p::first-letter{
+            font-size: 200%;
+            color:cyan;
+            font-weight:200;
+        }
+
+        p:first-line{
+            background-color: yellow;
+        }
+
+        ::selection{
+            background-color: blueviolet;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <button class="hover-btn" onclick="active()">Hover Over me!</button>
+    <input type="text" placeholder="Hover Over me!">
+
+    <ul>
+        <li>First: hightlight Red color (:first-child)</li>
+        <li>Second: gray background (:nth-child)</li>
+        <li>Third: Normal Status</li>
+        <li>Fourth: gray background (:nth-child)</li>
+        <li>Fifth: Yellow color (:last-child)</li>
+    </ul>
+
+    <a href="#">Visit Website</a>
+    <label class="required">Username:</label>
+
+    <p>Hypertext Markup Language is the standard markup language for documents designed to be displayed in a web browser. It defines the content and structure of web content. 
+    It is often assisted by technologies such as Cascading Style Sheets and scripting languages such as JavaScript.</p>
+</body>
+<script>
+    function active(){
+        alert("Button clicked!");
+        document.querySelector(".hover-btn").classList.add("active");
+    }
+</script>
+</html>

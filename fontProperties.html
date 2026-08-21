@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Font Properties</title>
+</head>
+<style>
+    .font-demo{
+        font-family:arial, sans-serif;
+        font-size:16px;
+        font-weight:700px;
+        font-style:italic;
+    }
+/* font family: setting the font style,the browser will use the first available font family, and lastly normally use sans-serif
+by default */
+
+/* font-size: setting the size of the font bigger or smaller unit can be in px, em, rem or %
+   px: pixel
+   em: relative to the font-size of the element
+   rem: relative to the font-size of the root element
+   &: relative to the font-size of the parent element */
+
+/* font-style: setting the style of the font can be normal italic,oblique*/
+
+/* font-weight: setting the weight of the font can be normal, bold, bolder, lighter or a number between 100 and 900 */
+
+     .align-demo{
+     text-align:center;
+     line-height:50px;
+     vertical-align:middle;
+    }
+
+/* text-align: setting the horizontal alignment of the text
+   left: aligns the text to the left
+   right: aligns the text to the right 
+   center: aligns the text to the center
+   justify: aligns the text to both the left and right margins, adding extra space between words as necessary */
+
+/* line-height: setting the height of the line
+   example: if the font-size is 16px and the line-height is 50px, the space between the lines will be 50px - 16px = 34px*/
+
+/* vertical-align: setting the vertical alignment of the text
+   example: control the vertical alignment of an inline or table-cell element.
+   top: aligns the element to the top of the line */
+     
+   .decoration-demo{
+    text-decoration:underline overline line-through;
+    text-decoration-color:red;
+    text-decoration-style:dashed;
+   }
+
+</style>
+<body>
+    <p class="font-demo">This is a paragraph with some text and font properties.</p>
+
+    <p class="align-demo">This is a aligned paragraph.</p>
+
+    <p class="decoration-demo">Decoration Demo</p>
+</body>
+</html>

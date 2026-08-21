@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1{
+            color:blue;
+        }
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+        }
+    </style>
+</head>
+<body> 
+    <div>
+        <p style="color: red;">Hello, World</p>
+        <p>My name is John Doe.</p>
+    </div>
+</body>
+
+<script>
+    var x=5;
+    var x=10;
+    console.log(x);
+
+    let y=5;
+    y=10;
+    console.log(y);
+
+    const z=5;
+    //z=10; 
+    const fruits=["apple","banana","orange"];
+    console.log(fruits);
+    fruits.push("Kiwi");
+    console.log(fruits);
+
+    //object
+    const students={
+        name:"John",
+        age:20
+    }
+
+    //Data types
+    const name="John"; // String
+    const age= 30;
+    const isStudent=true;
+    const hobbies=null;
+    const address=undefined; 
+
+    const number="42";
+    const number1=45;
+
+    const sum=number+number1;
+
+    console.log(sum);
+
+    function sayHello(){
+        console.log("Hello");
+    }
+
+    sayHello();
+    const number2=5;
+    const number3=10;
+
+    const add=number2+number3;
+    const sub=number2-number3;
+    const mul=number2*number3;
+    const div=number2/number3;
+    
+    const num=10;
+    const num1="10";
+
+    console.log(num==num1);//true
+    console.log(num===num1);//false
+
+    //const XiaoMing="Male";
+    //const Alice="Female";
+
+    //if(XiaoMing==="Male"){
+    //    console.log("Go Male Toilet");
+    //}else{
+    //    console.log("Go Female toilet");
+    //}
+
+    const name_lists=[
+        {
+            name:"XiaoMing",
+            gender:"Male"
+        },
+        {
+            name:"Alice",
+            gender:"Female"
+        }
+    ];
+
+    if(name_lists[0].gender==="Male"){
+        console.log("Go Male Toilet");
+    }else{
+        console.log("Go Female Toilet");
+    }
+
+    name_lists.forEach(function(name_list){
+        if(name_list.gender==="Male"){
+            console.log(`${name_list.name} Go Male Toilet`);
+        }else{
+            console.log(`${name_list.name} Go Female Toilet`);
+        }
+    });
+
+</script>
+</html>
